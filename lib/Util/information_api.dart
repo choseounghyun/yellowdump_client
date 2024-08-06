@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
-import '../DTO/InformationRequest.dart';
-import '../DTO/InformationResponse.dart';
+import '../DTO/information_request.dart';
+import '../DTO/information_response.dart';
 import '../DTO/information_update_request.dart';
 import 'DioConfig.dart';
 

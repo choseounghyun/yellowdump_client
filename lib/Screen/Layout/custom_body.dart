@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../../DTO/InformationResponse.dart';
-import '../../Util/informationAPI.dart';
-import '../InformationBoard/InformationListItem.dart';
-import 'AppBar.dart';
+import '../../DTO/information_response.dart';
+import '../../Util/information_api.dart';
+import '../InformationBoard/information_list_items.dart';
+import 'appbar.dart';
 
 class CustomBody extends StatefulWidget {
   final VoidCallback refreshNotifier; // 외부로부터 새로고침 이벤트를 받기 위한 콜백 함수

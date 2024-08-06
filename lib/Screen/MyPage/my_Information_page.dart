@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:yellow_dump_client_android/Util/UserAPI.dart';
+import 'package:yellow_dump_client_android/Util/user_api.dart';
 import '../Login/login_page.dart';
 import 'nickname_modify_page.dart';
 import 'unregister_page.dart'; // unregister_page.dart 파일 임포트

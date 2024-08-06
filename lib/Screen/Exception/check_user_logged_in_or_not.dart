@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 
 import '../../Util/auth_service.dart';
-import '../Layout/HomePage.dart';
+import '../Layout/home_page.dart';
 import '../Login/login_page.dart';
 
 class CheckUserLoggedInOrNot extends StatefulWidget {

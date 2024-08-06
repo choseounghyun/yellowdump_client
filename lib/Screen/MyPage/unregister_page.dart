@@ -3,8 +3,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../../Util/UserAPI.dart';
-import '../../Util/informationAPI.dart';
+import '../../Util/user_api.dart';
+import '../../Util/information_api.dart';
 import '../Login/login_page.dart';
 
 class UnregisterPage extends StatelessWidget {

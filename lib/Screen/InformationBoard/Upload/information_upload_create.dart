@@ -5,22 +5,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:remedi_kopo/remedi_kopo.dart';
-import '../../../DTO/InformationRequest.dart';
+import '../../../DTO/information_request.dart';
 import '../../Layout/button/items_round_label.dart';
-import '../InformationItems.dart';
-import '../../../Util/informationAPI.dart';
+import '../information_items.dart';
+import '../../../Util/information_api.dart';
 
-class InformationUnloadCreate extends StatefulWidget {
-  const InformationUnloadCreate({super.key});
+class InformationUploadCreate extends StatefulWidget {
+  const InformationUploadCreate({super.key});
 
   @override
-  _InformationUnloadCreate createState() => _InformationUnloadCreate();
+  _InformationUploadCreate createState() => _InformationUploadCreate();
 }
 
-class _InformationUnloadCreate extends State<InformationUnloadCreate> {
+class _InformationUploadCreate extends State<InformationUploadCreate> {
   InformationRequest? responseData;
   final FlutterSecureStorage secureStorage =
-  const FlutterSecureStorage(); // FlutterSecureStorage 인스턴스 생성
+      const FlutterSecureStorage(); // FlutterSecureStorage 인스턴스 생성
   InformationAPI informationAPI = InformationAPI();
   TextEditingController _AddressController = TextEditingController();
 
@@ -28,7 +28,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
   String? refreshToken;
 
   // 상태 변수
-  bool informationType = false;
+  bool informationType = true;
   String title = '';
   String content = '';
 
@@ -41,9 +41,6 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
   String price = '0';
   int pricetext = 0;
   String paymentDetail = '';
-  String selectedType = ''; // 협의, 무대, 보조, 사토비 중 하나를 선택하기 위한 변수
-  String additionalType = ''; // 추가 협의 버튼
-  String displayPrice = '';
   bool isNegotiate = false;
   TextEditingController _priceController = TextEditingController();
 
@@ -109,7 +106,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
         if (model != null) {
           setState(() {
             _AddressController.text =
-            '${model.address!} ${model.buildingName!}';
+                '${model.address!} ${model.buildingName!}';
             regionNew = '${model.address!} ${model.buildingName!}';
             regionOld = '${model.sido!} ${model.sigungu!} ${model.bname!}';
             print('선택한 주소 정보1: $regionNew');
@@ -129,7 +126,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
             enabled: false,
             decoration: InputDecoration(
               contentPadding:
-              const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+                  const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(5.0),
                 borderSide: BorderSide(color: Colors.black),
@@ -149,7 +146,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
   Future<void> _pickImage() async {
     try {
       final pickedFile =
-      await ImagePicker().pickImage(source: ImageSource.gallery);
+          await ImagePicker().pickImage(source: ImageSource.gallery);
       if (pickedFile != null) {
         setState(() {
           imageFile = XFile(pickedFile.path); // 선택된 이미지 파일을 XFile 객체로 저장
@@ -178,7 +175,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
           maxLines: isMultiline ? 10 : 1,
           decoration: InputDecoration(
             contentPadding:
-            const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+                const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(5.0),
               borderSide: BorderSide(color: Colors.black),
@@ -192,81 +189,11 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
     );
   }
 
-  void _updateTypes(String type) {
-    setState(() {
-      if (type == '협의') {
-        if (selectedType == '협의') {
-          selectedType = '';
-          additionalType = '';
-        } else if (selectedType.isEmpty) {
-          selectedType = '협의';
-        } else if (selectedType == '보조' || selectedType == '사토비') {
-          additionalType = additionalType == '협의' ? '' : '협의';
-        }
-      } else if (type == '보조') {
-        if (selectedType == '보조') {
-          selectedType = '';
-          additionalType = '';
-        } else if (selectedType == '협의') {
-          additionalType = additionalType == '보조' ? '' : '보조';
-        } else {
-          selectedType = '보조';
-          additionalType = '';
-        }
-      } else if (type == '무대') {
-        if (selectedType == '무대') {
-          selectedType = '';
-          additionalType = '';
-        } else {
-          selectedType = '무대';
-          additionalType = '';
-        }
-      } else if (type == '사토비') {
-        if (selectedType == '사토비') {
-          selectedType = '';
-          additionalType = '';
-        } else if (selectedType == '협의') {
-          additionalType = additionalType == '사토비' ? '' : '사토비';
-        } else {
-          selectedType = '사토비';
-          additionalType = '';
-        }
-      }
-
-      // 가격 필드가 사라질 때 가격 정보 업데이트
-      if (selectedType == '협의' || selectedType == '무대') {
-        price = '';
-        _priceController.clear();
-      }
-
-      _updateDisplayPrice();
-    });
-  }
-
-  void _updateDisplayPrice() {
-    if (selectedType == '협의' || selectedType == '무대') {
-      displayPrice = selectedType;
-      price = ''; // 협의 또는 무대일 때는 가격을 비워줍니다.
-    } else if (selectedType == '보조' || selectedType == '사토비') {
-      if (additionalType == '협의') {
-        displayPrice = '$selectedType 협의';
-        price = ''; // 협의 또는 무대일 때는 가격을 비워줍니다.
-      } else if (price.isNotEmpty) {
-        displayPrice = '$selectedType $price원';
-      } else {
-        displayPrice = selectedType;
-      }
-    } else {
-      displayPrice = '';
-      price = ''; // 협의 또는 무대일 때는 가격을 비워줍니다.
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('하차지(반입) 글쓰기'),
+        title: const Text('상차지(반출) 글쓰기'),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
@@ -282,7 +209,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
               onPressed: _pickImage,
               style: ElevatedButton.styleFrom(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               ),
               child: const Text('사진 선택'),
             ),
@@ -395,7 +322,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                     if (pickedDate != null) {
                       setState(() {
                         scheduleInfo =
-                        '${pickedDate.year}-${pickedDate.month}-${pickedDate.day}';
+                            '${pickedDate.year}-${pickedDate.month}-${pickedDate.day}';
                       });
                     }
                   },
@@ -445,13 +372,13 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                 Container(width: 320,
                     child: Divider(color: Colors.grey, thickness: 1.0)),
                 const SizedBox(height: 10),
-                 Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     SizedBox(width: 50),
                     Text('가격'),
                     SizedBox(width: 30),
-                    if (selectedType != '협의' && selectedType != '무대' && additionalType != '협의')
+                    if (!isNegotiate)
                       Container(
                         width: 150,
                         child: TextField(
@@ -477,24 +404,12 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                           ),
                         ),
                       ),
-                    if(selectedType == '협의')
+                    if (isNegotiate)
                       const ItemsRoundLabel(
                         text: '협의',
-                      ),
-                    if(selectedType == '무대')
-                      const ItemsRoundLabel(
-                        text: '무대',
-                      ),
-                    if(selectedType == '사토비' && additionalType == '협의')
-                      const ItemsRoundLabel(
-                        text: '사토비 협의',
-                      ),
-                    if(selectedType == '보조' && additionalType == '협의')
-                      const ItemsRoundLabel(
-                        text: '보조 협의',
-                      ),
-
+                        ),
                     SizedBox(width: 10),
+                    if (!isNegotiate)
                       ElevatedButton(
                         onPressed: () {
                           setState(() {
@@ -567,45 +482,21 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () => _updateTypes('협의'),
-                      child: Text('협의'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedType == '협의' || additionalType == '협의'
-                            ? Colors.yellow
-                            : Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    ElevatedButton(
-                      onPressed: () => _updateTypes('무대'),
-                      child: Text('무대'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedType == '무대' ? Colors.yellow : Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    ElevatedButton(
-                      onPressed: () => _updateTypes('보조'),
-                      child: Text('보조'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedType == '보조' ? Colors.yellow : Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    ElevatedButton(
-                      onPressed: () => _updateTypes('사토비'),
-                      child: Text('사토비'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedType == '사토비' ? Colors.yellow : Colors.white,
-                      ),
-                    ),
-                  ],
+                ElevatedButton(
+                  onPressed: () {
+                    setState(() {
+                      isNegotiate = !isNegotiate;
+                      if (isNegotiate) {
+                        price = '협의';
+                        _priceController.clear();
+                      } else {
+                        price = pricetext.toString();
+                        _priceController.text = price;
+                      }
+                    });
+                  },
+                  child: Text(isNegotiate ? '가격 입력' : '협의'),
                 ),
-
                 SizedBox(height: 30),
                 const Row(
                   children: [
@@ -636,7 +527,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                             : Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius:
-                          BorderRadius.circular(5), // 각진 모양을 위해 반경을 0으로 설정
+                              BorderRadius.circular(5), // 각진 모양을 위해 반경을 0으로 설정
                         ),
                       ),
                       child: const Text('현금'),
@@ -654,7 +545,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                             : Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius:
-                          BorderRadius.circular(5), // 각진 모양을 위해 반경을 0으로 설정
+                              BorderRadius.circular(5), // 각진 모양을 위해 반경을 0으로 설정
                         ),
                       ),
                       child: const Text('계좌이체'),
@@ -796,7 +687,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: InputDecoration(
                 contentPadding:
-                EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+                    EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
                 labelText: '내 번호',
                 prefixIcon: Icon(Icons.phone),
                 border: OutlineInputBorder(
@@ -813,7 +704,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: InputDecoration(
                 contentPadding:
-                EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
+                    EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(5.0),
                   borderSide: BorderSide(color: Colors.black),
@@ -848,7 +739,7 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                 print('대수 확인: $quantity');
                 print('날짜 확인: $scheduleInfo');
                 print('지불 기간 확인: $paymentDetail');
-                print('가격 확인: $displayPrice');
+                print('가격 확인: $price');
                 print('전화 번호 확인: $contactPhone');
 
                 responseData = InformationRequest(
@@ -859,13 +750,14 @@ class _InformationUnloadCreate extends State<InformationUnloadCreate> {
                     regionOld: regionOld,
                     regionDetail: regionDetail,
                     scheduleInfo: scheduleInfo,
-                    price: displayPrice,
+                    price: price,
                     paymentDetail: paymentDetail,
                     contactPhone: contactPhone,
                     category: category,
                     detail: detail,
                     tone: tone,
-                    quantity: quantity);
+                    quantity: quantity
+                );
 
                 try {
                   accessToken = await secureStorage.read(key: 'access_token');

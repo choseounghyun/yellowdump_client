@@ -4,17 +4,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import '../../DTO/information_DTO.dart';
 import '../../DTO/information_show_response.dart' as dto;
-import '../../Util/informationAPI.dart';
+import '../../Util/information_api.dart';
 import '../Layout/button/items_round_label.dart';
 import 'Edit/irnformation_unload_edit.dart';
 import 'Edit/irnformation_upload_edit.dart';
 
-class InformationDetail extends StatefulWidget {
+class InformationShow extends StatefulWidget {
   final int postId;
   final String? accessToken;
   final String? refreshToken;
 
-  const InformationDetail({
+  const InformationShow({
     Key? key,
     required this.postId,
     this.accessToken,
@@ -22,10 +22,10 @@ class InformationDetail extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _InformationDetailState createState() => _InformationDetailState();
+  _InformationShowState createState() => _InformationShowState();
 }
 
-class _InformationDetailState extends State<InformationDetail> {
+class _InformationShowState extends State<InformationShow> {
   InformationAPI informationAPI = InformationAPI();
   final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
   late Future<Response<dynamic>> _postDetailsFuture;

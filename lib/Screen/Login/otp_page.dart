@@ -3,8 +3,8 @@ import 'package:telephony/telephony.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:yellow_dump_client_android/Screen/Layout/HomePage.dart';
-import '../../Util/UserAPI.dart';
+import 'package:yellow_dump_client_android/Screen/Layout/home_page.dart';
+import '../../Util/user_api.dart';
 import 'nickname_page.dart';
 
 class OtpPage extends StatefulWidget {

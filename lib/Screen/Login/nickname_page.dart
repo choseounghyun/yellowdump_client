@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../../DTO/UserCreationRequest.dart';
-import '../../Util/UserAPI.dart';
-import '../Layout/HomePage.dart';
+import '../../DTO/user_creation_request.dart';
+import '../../Util/user_api.dart';
+import '../Layout/home_page.dart';
 
 class NicknamePage extends StatefulWidget {
   final String phoneNumber;

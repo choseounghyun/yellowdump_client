@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:yellow_dump_client_android/DTO/UserCreationResponse.dart';
+import 'package:yellow_dump_client_android/DTO/user_creation_response.dart';
 import 'package:yellow_dump_client_android/DTO/user_update_requset.dart';
-import '../DTO/UserCreationRequest.dart';
+import '../DTO/user_creation_request.dart';
 import 'DioConfig.dart';
 
 class UserAPI {

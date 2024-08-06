@@ -9,8 +9,8 @@ import 'package:remedi_kopo/remedi_kopo.dart';
 import '../../../DTO/information_DTO.dart';
 import 'package:yellow_dump_client_android/DTO/information_update_request.dart';
 import '../../Layout/button/items_round_label.dart';
-import '../InformationItems.dart';
-import '../../../Util/informationAPI.dart';
+import '../information_items.dart';
+import '../../../Util/information_api.dart';
 
 class InformationUploadEdit extends StatefulWidget {
   final InformationDTO? postData; // 수정할 게시물의 초기 데이터

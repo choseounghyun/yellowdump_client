@@ -3,10 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
-import '../../DTO/InformationResponse.dart' hide Image;
+import '../../DTO/information_response.dart' hide Image;
 import '../Layout/button/items_round_label.dart';
 import '../Layout/button/list_text_label.dart';
-import 'InformationDetail.dart';
+import 'information_show.dart';
 
 class PostListItem extends StatelessWidget {
   final InformationResponse post;
@@ -35,7 +35,7 @@ class PostListItem extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => InformationDetail(
+            builder: (context) => InformationShow(
               postId: post.informationId,
               accessToken: accessToken,
               refreshToken: refreshToken,

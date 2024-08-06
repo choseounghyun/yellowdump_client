@@ -5,7 +5,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';  // Get 패키지 임포트
 import 'package:yellow_dump_client_android/Util/auth_service.dart';
 
-import 'Screen/Layout/HomePage.dart';
+import 'Screen/Layout/home_page.dart';
 import 'Screen/Login/login_page.dart';
 import 'Util/firebase_options.dart';
 

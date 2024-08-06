@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:yellow_dump_client_android/Screen/InformationBoard/Upload/InformationUploadCreate.dart';
+import 'package:yellow_dump_client_android/Screen/InformationBoard/Upload/information_upload_create.dart';
 
-import '../InformationBoard/Unload/InformationUnloadCreate.dart';
+import '../InformationBoard/Unload/information_unload_create.dart';
 
 class CustomFab extends StatefulWidget {
   final bool isExpanded;

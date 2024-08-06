@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:yellow_dump_client_android/Util/UserAPI.dart';
+import 'package:yellow_dump_client_android/Util/user_api.dart';
 
 import '../../DTO/user_update_requset.dart'; // UserUpdateRequest 클래스가 정의된 파일 경로를 추가
 
